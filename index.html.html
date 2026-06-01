@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北歐風旅遊備忘錄 - Scandi Travel Checklist</title>
+    <!-- 引入 Google Fonts (Inter 與 Quicksand 增加北歐簡約與溫暖感) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Quicksand:wght=400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 北歐設計風格 (Nordic/Scandi Palette) 變數定義 */
+        :root {
+            --bg-color: #F4F3EF;          /* 溫暖的燕麥白/暖灰 */
+            --panel-bg: #FFFFFF;          /* 純白面板 */
+            --text-main: #3E413D;         /* 深炭灰 (避免用純黑，更顯柔和) */
+            --text-muted: #7E827D;        /* 莫蘭迪中灰 */
+            
+            /* 五大類別主題色 (北歐莫蘭迪色系) */
+            --color-clothing: #8E9A8E;    /* 鼠尾草綠 */
+            --color-medicine: #B0A096;    /* 暖泥灰/藕粉色 */
+            --color-tech: #8F9CA2;        /* 煙燻藍/灰藍 */
+            --color-food: #D4A373;        /* 暖陽橙/駝色 */
+            --color-others: #C09FA7;      /* 莫蘭迪霧粉/玫瑰色 */
+            
+            --primary-button: #556B2F;    /* 森林綠 (主按鈕) */
+            --primary-hover: #3E4F22;
+            --accent-color: #A3B19B;      /* 輔助綠 */
+            --border-color: #E6E4DF;      /* 淡淡的灰色邊框 */
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 10px 25px rgba(62, 65, 61, 0.05);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px; /* 因增加為五大類別，適度放寬最大寬度以利排版 */
+            margin: 0 auto;
+        }
+
+        /* 標頭設計 */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        header .deco-line {
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 1rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* 區塊標題 */
+        .section-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* 設定區面板 */
+        .setup-section {
+            background-color: var(--panel-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(230, 228, 223, 0.5);
+        }
+
+        /* 五大類別網格 */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background-color: #FAFAFA;
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 五大類別主題色彩標記與卡片頂部裝飾 */
+        .category-card.clothing { border-top: 5px solid var(--color-clothing); }
+        .category-card.medicine { border-top: 5px solid var(--color-medicine); }
+        .category-card.tech { border-top: 5px solid var(--color-tech); }
+        .category-card.food { border-top: 5px solid var(--color-food); }
+        .category-card.others { border-top: 5px solid var(--color-others); }
+
+        /* SVG 插圖樣式 (無功能純裝飾) */
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .category-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        /* 自訂新增項目輸入框與按鈕 */
+        .input-group {
+            display: flex;
+            width: 100%;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background-color: #FFFFFF;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--text-muted);
+        }
+
+        .btn-add {
+            background-color: var(--text-main);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-add:hover {
+            background-color: var(--text-muted);
+        }
+
+        /* 已新增項目的小型預覽區 */
+        .preview-list {
+            width: 100%;
+            max-height: 100px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding-left: 0.5rem;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+            padding-right: 0.3rem;
+        }
+
+        .preview-item-delete {
+            cursor: pointer;
+            color: #C08A8A; /* 柔和暗紅 */
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        
+        .preview-item-delete:hover {
+            color: #A36A6A;
+        }
+
+        /* 產生清單大按鈕 */
+        .action-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-generate {
+            background-color: var(--primary-button);
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(85, 107, 47, 0.2);
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-generate:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(85, 107, 47, 0.3);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* 檢核清單區 */
+        .checklist-section {
+            background-color: var(--panel-bg);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(230, 228, 223, 0.5);
+            display: none; /* 初始隱藏，生成後顯示 */
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .checklist-column {
+            background-color: #FAFAFA;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .checklist-column-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist-column.clothing .checklist-column-title {
+            color: var(--color-clothing);
+            border-bottom: 2px solid var(--color-clothing);
+        }
+        .checklist-column.medicine .checklist-column-title {
+            color: var(--color-medicine);
+            border-bottom: 2px solid var(--color-medicine);
+        }
+        .checklist-column.tech .checklist-column-title {
+            color: var(--color-tech);
+            border-bottom: 2px solid var(--color-tech);
+        }
+        .checklist-column.food .checklist-column-title {
+            color: var(--color-food);
+            border-bottom: 2px solid var(--color-food);
+        }
+        .checklist-column.others .checklist-column-title {
+            color: var(--color-others);
+            border-bottom: 2px solid var(--color-others);
+        }
+
+        /* 檢核項目排版列 */
+        .check-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding: 0.2rem 0;
+            border-bottom: 1px dashed rgba(230, 228, 223, 0.5);
+            transition: background-color 0.2s;
+        }
+
+        .check-item-row:hover {
+            background-color: rgba(0, 0, 0, 0.01);
+        }
+
+        /* 檢核勾選項目 */
+        .check-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: color 0.2s;
+            flex-grow: 1;
+            margin-right: 0.5rem;
+        }
+
+        .check-item input {
+            display: none; /* 隱藏預設 checkbox */
+        }
+
+        /* 客製化簡約 Checkbox */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            margin-right: 0.8rem;
+            display: inline-block;
+            position: relative;
+            background-color: #FFFFFF;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        /* 勾選狀態 */
+        .check-item input:checked + .custom-checkbox {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .check-item input:checked + .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .check-item input:checked ~ .item-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .item-text {
+            transition: all 0.2s;
+            word-break: break-word;
+        }
+
+        /* 檢核區的刪除按鈕 */
+        .checklist-item-delete {
+            cursor: pointer;
+            color: #C9C7C1; /* 非常低調的灰色 */
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 0 0.4rem;
+            line-height: 1;
+            transition: color 0.2s, transform 0.2s;
+            user-select: none;
+        }
+
+        .checklist-item-delete:hover {
+            color: #C08A8A; /* 柔和暗紅 */
+            transform: scale(1.15);
+        }
+
+        /* 匯出備份區 */
+        .backup-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .btn-backup {
+            background-color: #E2E7E1; /* 優雅的淡灰綠 */
+            color: #4A5647;
+            border: 1px solid #D0D9CE;
+            padding: 0.8rem 2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-backup:hover {
+            background-color: #D3DDD1;
+            transform: translateY(-1px);
+        }
+
+        .btn-backup svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* 提示空狀態樣式 */
+        .empty-state {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        /* 回饋小提示 */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-main);
+            color: #FFFFFF;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .checklist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .setup-section {
+                padding: 1.5rem 1rem;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            .checklist-section {
+                padding: 1.5rem 1rem;
+            }
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 頂部標頭 -->
+        <header>
+            <h1>NORDIC VOYAGE</h1>
+            <p>北歐風輕量旅遊備忘錄</p>
+            <div class="deco-line"></div>
+        </header>
+
+        <!-- 上方設定區 -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                ⚙️ 設定備忘項目 <span>/ Setup Items</span>
+            </h2>
+
+            <div class="categories-grid">
+                
+                <!-- 類別一：衣物 -->
+                <div class="category-card clothing">
+                    <div class="card-icon">
+                        <!-- 衣物極簡 SVG 插圖 -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 16V12C32 10.34 33.34 9 35 9C36.66 9 38 10.34 38 12M18 20L32 14L46 20V26C46 28 44 30 41 30H23C20 30 18 28 18 26V20Z" stroke="#8E9A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23 30V51C23 53 25 55 27 55H37C39 55 41 53 41 51V30" stroke="#8E9A8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M28 36H36" stroke="#8E9A8E" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M28 42H36" stroke="#8E9A8E" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="category-title">衣物配件</div>
+                    <div class="input-group">
+                        <input type="text" id="input-clothing" placeholder="如：發熱衣、防風外套" onkeydown="if(event.key==='Enter') addItem('clothing')">
+                        <button class="btn-add" onclick="addItem('clothing')">新增</button>
+                    </div>
+                    <div class="preview-list" id="preview-clothing">
+                        <!-- 動態預覽 -->
+                    </div>
+                </div>
+
+                <!-- 類別二：藥物 -->
+                <div class="category-card medicine">
+                    <div class="card-icon">
+                        <!-- 藥物極簡 SVG 插圖 -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="18" y="18" width="28" height="28" rx="6" stroke="#B0A096" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M32 24V40" stroke="#B0A096" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M24 32H40" stroke="#B0A096" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="46" cy="46" r="6" stroke="#B0A096" stroke-width="2" fill="#FFFFFF"/>
+                            <line x1="43" y1="46" x2="49" y2="46" stroke="#B0A096" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="category-title">常備藥物</div>
+                    <div class="input-group">
+                        <input type="text" id="input-medicine" placeholder="如：感冒藥、OK蹦" onkeydown="if(event.key==='Enter') addItem('medicine')">
+                        <button class="btn-add" onclick="addItem('medicine')">新增</button>
+                    </div>
+                    <div class="preview-list" id="preview-medicine">
+                        <!-- 動態預覽 -->
+                    </div>
+                </div>
+
+                <!-- 類別三：手機配件 -->
+                <div class="category-card tech">
+                    <div class="card-icon">
+                        <!-- 手機配件極簡 SVG 插圖 -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="10" width="24" height="44" rx="5" stroke="#8F9CA2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="32" cy="48" r="2" fill="#8F9CA2"/>
+                            <path d="M28 6H36" stroke="#8F9CA2" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M48 24H52C53.5 24 55 25.5 55 27V33C55 34.5 53.5 36 52 36H48" stroke="#8F9CA2" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="category-title">手機配件</div>
+                    <div class="input-group">
+                        <input type="text" id="input-tech" placeholder="如：行動電源、充電線" onkeydown="if(event.key==='Enter') addItem('tech')">
+                        <button class="btn-add" onclick="addItem('tech')">新增</button>
+                    </div>
+                    <div class="preview-list" id="preview-tech">
+                        <!-- 動態預覽 -->
+                    </div>
+                </div>
+
+                <!-- 類別四：食物 -->
+                <div class="category-card food">
+                    <div class="card-icon">
+                        <!-- 食物極簡 SVG 插圖 -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 20C24 20 18 26 18 34C18 44 26 52 32 52C38 52 46 44 46 34C46 26 40 20 32 20Z" stroke="#D4A373" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M32 20C32 16 34 12 38 10" stroke="#D4A373" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 14C27 15.5 25 18 25 21" stroke="#D4A373" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="category-title">隨身食物</div>
+                    <div class="input-group">
+                        <input type="text" id="input-food" placeholder="如：薄荷糖、保溫瓶" onkeydown="if(event.key==='Enter') addItem('food')">
+                        <button class="btn-add" onclick="addItem('food')">新增</button>
+                    </div>
+                    <div class="preview-list" id="preview-food">
+                        <!-- 動態預覽 -->
+                    </div>
+                </div>
+
+                <!-- 類別五：其他證件 -->
+                <div class="category-card others">
+                    <div class="card-icon">
+                        <!-- 其他證件極簡 SVG 插圖 -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="16" y="12" width="32" height="40" rx="4" stroke="#C09FA7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M24 22H40" stroke="#C09FA7" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M24 30H40" stroke="#C09FA7" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M24 38H32" stroke="#C09FA7" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="40" cy="38" r="3" fill="#C09FA7"/>
+                        </svg>
+                    </div>
+                    <div class="category-title">其他證件</div>
+                    <div class="input-group">
+                        <input type="text" id="input-others" placeholder="如：護照、機票、現金" onkeydown="if(event.key==='Enter') addItem('others')">
+                        <button class="btn-add" onclick="addItem('others')">新增</button>
+                    </div>
+                    <div class="preview-list" id="preview-others">
+                        <!-- 動態預覽 -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 產出確認清單按鈕 -->
+            <div class="action-container">
+                <button class="btn-generate" onclick="generateChecklist()">✨ 產出確認清單</button>
+            </div>
+        </section>
+
+        <!-- 下方檢核區 (初始隱藏) -->
+        <section class="checklist-section" id="checklist-section">
+            <h2 class="section-title">
+                ✓ 旅遊打包檢核區 <span>/ Pack & Check</span>
+            </h2>
+
+            <div class="checklist-grid">
+                
+                <!-- 衣服檢核 -->
+                <div class="checklist-column clothing">
+                    <div class="checklist-column-title">👕 衣物配件</div>
+                    <div id="check-list-clothing"></div>
+                </div>
+
+                <!-- 藥物檢核 -->
+                <div class="checklist-column medicine">
+                    <div class="checklist-column-title">💊 常備藥物</div>
+                    <div id="check-list-medicine"></div>
+                </div>
+
+                <!-- 手機配件檢核 -->
+                <div class="checklist-column tech">
+                    <div class="checklist-column-title">🔌 手機配件</div>
+                    <div id="check-list-tech"></div>
+                </div>
+
+                <!-- 食物檢核 -->
+                <div class="checklist-column food">
+                    <div class="checklist-column-title">🍎 隨身食物</div>
+                    <div id="check-list-food"></div>
+                </div>
+
+                <!-- 其他檢核 -->
+                <div class="checklist-column others">
+                    <div class="checklist-column-title">📄 其他證件</div>
+                    <div id="check-list-others"></div>
+                </div>
+
+            </div>
+
+            <!-- 備份區 -->
+            <div class="backup-container">
+                <button class="btn-backup" onclick="exportToCSV()">
+                    <!-- 下載極簡 SVG 圖示 -->
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                    </svg>
+                    產出 CSV 備份檔案
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast 提示組件 -->
+    <div class="toast" id="toast">提示訊息</div>
+
+    <script>
+        // 預設的初始推薦行李清單資料結構 (新增 others 類別)
+        const travelData = {
+            clothing: ["保暖外套", "換洗衣物", "舒適慢跑鞋", "睡衣"],
+            medicine: ["個人常備藥", "感冒藥", "暈車藥", "OK繃"],
+            tech: ["智慧手機", "充電線", "行動電源", "萬國轉接頭"],
+            food: ["保溫水瓶", "隨身零食", "薄荷糖"],
+            others: ["護照", "身分證", "機票/車票", "信用卡/現金"]
+        };
+
+        // 頁面初始化
+        window.onload = function() {
+            renderPreviews();
+        };
+
+        // 彈出 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // 新增項目到指定類別
+        function addItem(category) {
+            const inputElement = document.getElementById(`input-${category}`);
+            const value = inputElement.value.trim();
+
+            if (!value) {
+                showToast("請輸入內容再點擊新增喔！");
+                return;
+            }
+
+            // 檢查是否重複
+            if (travelData[category].includes(value)) {
+                showToast("這個項目已經存在囉！");
+                return;
+            }
+
+            travelData[category].push(value);
+            inputElement.value = ''; // 清空輸入框
+            
+            renderCategoryPreview(category);
+            
+            // 如果下方檢核區是打開的狀態，動態更新檢核區
+            if (document.getElementById('checklist-section').style.display === 'block') {
+                updateChecklistUI();
+            }
+
+            showToast(`已成功新增：${value}`);
+        }
+
+        // 刪除預覽項目 (上方面板)
+        function deleteItem(category, index) {
+            const removed = travelData[category].splice(index, 1);
+            renderCategoryPreview(category);
+            
+            // 如果下方檢核區是打開的狀態，同步更新
+            if (document.getElementById('checklist-section').style.display === 'block') {
+                updateChecklistUI();
+            }
+            
+            showToast(`已移除：${removed}`);
+        }
+
+        // 刪除檢核項目 (下方面板)
+        function deleteChecklistItem(category, index) {
+            const removed = travelData[category].splice(index, 1);
+            
+            // 同步更新上方的預覽與下方的檢核
+            renderCategoryPreview(category);
+            updateChecklistUI();
+            
+            showToast(`已移除：${removed}`);
+        }
+
+        // 渲染單一類別的設定預覽
+        function renderCategoryPreview(category) {
+            const previewContainer = document.getElementById(`preview-${category}`);
+            previewContainer.innerHTML = '';
+
+            if (travelData[category].length === 0) {
+                previewContainer.innerHTML = '<div class="empty-state">無項目</div>';
+                return;
+            }
+
+            travelData[category].forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'preview-item';
+                itemDiv.innerHTML = `
+                    <span>• ${item}</span>
+                    <span class="preview-item-delete" onclick="deleteItem('${category}', ${index})">×</span>
+                `;
+                previewContainer.appendChild(itemDiv);
+            });
+        }
+
+        // 渲染所有類別的預覽
+        function renderPreviews() {
+            renderCategoryPreview('clothing');
+            renderCategoryPreview('medicine');
+            renderCategoryPreview('tech');
+            renderCategoryPreview('food');
+            renderCategoryPreview('others');
+        }
+
+        // 僅更新檢核清單 UI (不會觸發捲動或產生全屏 Toast，用於動態刪除與同步)
+        function updateChecklistUI() {
+            const categories = ['clothing', 'medicine', 'tech', 'food', 'others'];
+
+            categories.forEach(category => {
+                const listContainer = document.getElementById(`check-list-${category}`);
+                
+                // 記住目前已被勾選的項目內容，以便在更新列表後重設勾選狀態
+                const checkedItems = [];
+                const currentLabels = listContainer.querySelectorAll('.check-item-row');
+                currentLabels.forEach(row => {
+                    const checkbox = row.querySelector('input[type="checkbox"]');
+                    const textSpan = row.querySelector('.item-text');
+                    if (checkbox && checkbox.checked && textSpan) {
+                        checkedItems.push(textSpan.textContent);
+                    }
+                });
+
+                listContainer.innerHTML = '';
+                const items = travelData[category];
+
+                if (items.length === 0) {
+                    listContainer.innerHTML = '<div class="empty-state">尚無準備項目</div>';
+                } else {
+                    items.forEach((item, index) => {
+                        const rowDiv = document.createElement('div');
+                        rowDiv.className = 'check-item-row';
+                        
+                        const itemId = `check-${category}-${index}`;
+                        const isChecked = checkedItems.includes(item);
+                        
+                        rowDiv.innerHTML = `
+                            <label class="check-item">
+                                <input type="checkbox" id="${itemId}" onchange="toggleCheckState(this)" ${isChecked ? 'checked' : ''}>
+                                <span class="custom-checkbox"></span>
+                                <span class="item-text">${item}</span>
+                            </label>
+                            <span class="checklist-item-delete" title="刪除此品項" onclick="deleteChecklistItem('${category}', ${index})">×</span>
+                        `;
+                        listContainer.appendChild(rowDiv);
+                    });
+                }
+            });
+        }
+
+        // 點擊「產出確認清單」大按鈕（包含平滑滾動效果與產出通知）
+        function generateChecklist() {
+            const checklistSection = document.getElementById('checklist-section');
+            
+            // 重新渲染檢核 UI
+            updateChecklistUI();
+
+            // 統計總項目數
+            const totalItems = travelData.clothing.length + 
+                             travelData.medicine.length + 
+                             travelData.tech.length + 
+                             travelData.food.length + 
+                             travelData.others.length;
+
+            // 顯現檢核區
+            checklistSection.style.display = 'block';
+            
+            // 平滑滾動到檢核區
+            checklistSection.scrollIntoView({ behavior: 'smooth' });
+            
+            showToast(`成功產出清單！共計 ${totalItems} 個檢核項目。`);
+        }
+
+        // 點擊 checkbox 時的小動態
+        function toggleCheckState(checkbox) {
+            // 目前主要透過 CSS 特效控制，您也可以在這裡加入本地存檔等功能
+        }
+
+        // 產出 CSV 備份檔案並下載 (處理 Excel 的 BOM 編碼，避免中文亂碼)
+        function exportToCSV() {
+            const categoriesName = {
+                clothing: "衣物配件",
+                medicine: "常備藥物",
+                tech: "手機配件",
+                food: "隨身食物",
+                others: "其他證件"
+            };
+
+            // 建立 CSV 內容
+            let csvContent = "\uFEFF"; // 加入 UTF-8 BOM 避免 Excel 開啟時中文呈現亂碼
+            csvContent += "類別,項目,準備狀態\r\n";
+
+            const categories = ['clothing', 'medicine', 'tech', 'food', 'others'];
+            let hasData = false;
+
+            categories.forEach(category => {
+                const items = travelData[category];
+                const listContainer = document.getElementById(`check-list-${category}`);
+                const checkboxes = listContainer.querySelectorAll('input[type="checkbox"]');
+
+                items.forEach((item, index) => {
+                    hasData = true;
+                    // 確認當前網頁上是否已經勾選該項目
+                    let status = "未完成";
+                    if (checkboxes[index] && checkboxes[index].checked) {
+                        status = "已打包";
+                    }
+                    
+                    // 欄位值中若含有逗號，要用雙引號包起來
+                    const cleanItem = item.replace(/"/g, '""');
+                    csvContent += `${categoriesName[category]},"${cleanItem}",${status}\r\n`;
+                });
+            });
+
+            if (!hasData) {
+                showToast("目前沒有任何清單內容可以匯出喔！");
+                return;
+            }
+
+            // 建立下載連結
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            
+            // 格式化日期作為檔名
+            const date = new Date();
+            const dateString = `${date.getFullYear()}${(date.getMonth()+1).toString().padStart(2, '0')}${date.getDate().toString().padStart(2, '0')}`;
+            link.setAttribute("download", `北歐風旅遊備忘清單_${dateString}.csv`);
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast("CSV 備份清單下載成功！");
+        }
+    </script>
+</body>
+</html>
